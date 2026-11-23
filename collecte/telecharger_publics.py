@@ -119,6 +119,7 @@ if __name__ == "__main__":
     a = argparse.ArgumentParser()
     a.add_argument("--sortie", required=True)
     a.add_argument("--mots", type=int, default=150_000_000)
+    a.add_argument("--sans-wikipedia", action="store_true", help="seulement oasst, piaf, aya")
     args = a.parse_args()
     random.seed(42)
     dial = os.path.join(args.sortie, "dialogues")
@@ -133,6 +134,7 @@ if __name__ == "__main__":
             print(f"ATTENTION : {nom} non téléchargé ({e})")
             if os.path.exists(chemin):
                 os.remove(chemin)
-    wikipedia(args.sortie, args.mots)
+    if not args.sans_wikipedia:
+        wikipedia(args.sortie, args.mots)
     # Le lecteur "streaming" de datasets plante parfois en quittant Python : on sort proprement
     os._exit(0)

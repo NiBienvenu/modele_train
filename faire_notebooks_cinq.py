@@ -201,6 +201,13 @@ for f, n in json.load(open(f"{DATASET_CINQ}/attendu.json", encoding="utf-8")).it
 if erreurs:
     raise SystemExit("Dataset pas à jour : " + ", ".join(erreurs) + ". Refais une version du dataset modele-train.")
 """),
+    md("## Étape 0.d : dialogues publics (oasst, piaf, aya ; ~2 min, sans Wikipédia)"),
+    code("""
+os.chdir(CODE)
+if not fait(f"{PUBLICS}/dialogues/oasst_fr.jsonl"):
+    !python -u collecte/telecharger_publics.py --sortie {PUBLICS} --sans-wikipedia 2>&1 | grep -v "examples/s" | tee {J}/publics.txt
+!ls -l {PUBLICS}/dialogues
+"""),
     md("## Étape 1 : discussion (4 époques, ~2 h). `finale` = fin de l'entraînement, `meilleure` = plus petite loss d'éval"),
     code("""
 os.chdir(CODE)

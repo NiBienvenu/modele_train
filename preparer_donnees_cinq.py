@@ -37,7 +37,7 @@ def main():
         shutil.rmtree(OUT)
     code = OUT / "code"
     for f in ["train.py", "evaluer.py", "comparer_resultats.py", "choisir_modele.py", "requirements.txt",
-              "configs/cinq_chat.yaml", "tests/dialogues_test.jsonl"]:
+              "collecte/telecharger_publics.py", "configs/cinq_chat.yaml", "tests/dialogues_test.jsonl"]:
         (code / f).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ICI / f, code / f)
     # Mêmes tests que le quatre, pour comparer juste
