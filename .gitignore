@@ -1,6 +1,6 @@
 __pycache__/
 *.pyc
-# A_METTRE_DANS_DRIVE/
+A_METTRE_DANS_DRIVE/
 # tests/resultats*.jsonl
 
 # Entraînement local : modèles et journaux (plusieurs Go, jamais dans git)
